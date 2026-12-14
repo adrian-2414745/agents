@@ -1,5 +1,5 @@
 ---
-name: explain-concept-multi
+name: explain-concept
 description: Explain a concept from multiple perspectives.
 argument-hint: "the concept to explain"
 disable-model-invocation: true
