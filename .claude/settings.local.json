@@ -1,0 +1,11 @@
+{
+  "enabledMcpjsonServers": [
+    "mongo-insights-dev",
+    "mongo-insights-prod",
+    "mongo-leadiq-play-dev",
+    "mongo-leadiq-play-prod",
+    "mongo-ers-prod",
+    "mongo-dataiq-dev",
+    "mongo-dataiq-prod"
+  ]
+}

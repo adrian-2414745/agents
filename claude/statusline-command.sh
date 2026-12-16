@@ -82,23 +82,17 @@ SEP="${DIM} | ${RESET}"
 
 # ── 1. Model ─────────────────────────────────────────────────────────────────
 printf "${CYAN}%s${RESET}" "$model"
-[ -n "$effort" ] && printf "${DIM} (%s)${RESET}" "$effort"
+[ -n "$effort" ] && printf "${CYAN} (%s)${RESET}" "$effort"
 
-# ── 2. CWD ───────────────────────────────────────────────────────────────────
-printf "%b" "$SEP"
-printf "${BLUE}%s${RESET}" "$display_path"
-
-# ── 3. Repo(branch) [dirty] ──────────────────────────────────────────────────
-if [ -n "$branch" ]; then
+# ── 2. Context % (tokens) ──────────────────────────────────────────────────
+if [ -n "$used_pct" ] || [ -n "$tokens_fmt" ]; then
   printf "%b" "$SEP"
-  if [ -n "$dirty" ]; then
-    printf "${GREEN}%s(${RED}%s*${GREEN})${RESET}" "$repo_name" "$branch"
-  else
-    printf "${GREEN}%s(${GREEN}%s${GREEN})${RESET}" "$repo_name" "$branch"
-  fi
+  printf "${YELLOW}ctx: ${RESET}"
+  [ -n "$used_pct" ] && printf "${YELLOW}%.0f%%${RESET}" "$used_pct"
+  [ -n "$tokens_fmt" ] && printf "${MAGENTA} (%s)${RESET}" "$tokens_fmt"
 fi
 
-# ── 4a. 5h rate-limit window % (+ current time / time left until reset) ─────
+# ── 3. 5h rate-limit window % (+ current time / time left until reset) ─────
 if [ -n "$five_hour_pct" ]; then
   printf "%b" "$SEP"
   printf "${TEAL}5h:%.0f%%${RESET}" "$five_hour_pct"
@@ -134,22 +128,24 @@ if [ -n "$five_hour_pct" ]; then
   fi
 fi
 
-# ── 4b. 7-day rate-limit window % ────────────────────────────────────────────
+# ── 4. 7-day rate-limit window % ────────────────────────────────────────────
 if [ -n "$seven_day_pct" ]; then
   printf "%b" "$SEP"
   printf "${TEAL}7d:%.0f%%${RESET}" "$seven_day_pct"
 fi
 
-# ── 4c. Used context % ───────────────────────────────────────────────────────
-if [ -n "$used_pct" ]; then
+# ── 5. Repo(branch) [dirty] ──────────────────────────────────────────────────
+if [ -n "$branch" ]; then
   printf "%b" "$SEP"
-  printf "${YELLOW}ctx:%.0f%%${RESET}" "$used_pct"
+  if [ -n "$dirty" ]; then
+    printf "${GREEN}%s(${RED}%s*${GREEN})${RESET}" "$repo_name" "$branch"
+  else
+    printf "${GREEN}%s(${GREEN}%s${GREEN})${RESET}" "$repo_name" "$branch"
+  fi
 fi
 
-# ── 5. Used token count ──────────────────────────────────────────────────────
-if [ -n "$tokens_fmt" ]; then
-  printf "%b" "$SEP"
-  printf "${MAGENTA}%s${RESET}" "$tokens_fmt"
-fi
+# ── 6. CWD ───────────────────────────────────────────────────────────────────
+printf "%b" "$SEP"
+printf "${BLUE}%s${RESET}" "$display_path"
 
 printf "\n"
