@@ -1,5 +1,5 @@
 ---
-name: constraint-ladder
+name: constrain-ladder
 description: Detect which tools a codebase uses to enforce rules deterministically (compiler, lint, types, architecture, data flow) and suggest the top 3 missing categories. Read-only until the user picks one to add.
 disable-model-invocation: true
 ---
